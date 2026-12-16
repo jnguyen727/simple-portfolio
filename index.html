@@ -179,23 +179,26 @@
 
 <div class="block">
   <div class="prompt"><span class="user">jnguyen@purdue</span>:<span class="path">~</span>$ <span class="cmd">cat about.txt</span></div>
-  <div class="output">
+  <div class="output" id="about-out">
     <p>hi, i'm johnny nguyen, a first-generation cs student from fort wayne, indiana,
-studying computer science on the systems programming track at purdue. i write a lot of c and c++, and i'm most
-interested in systems programming. i have built things in c and c++ like a unix shell, a malloc implementation, and an http server.</p>
-    <p>this summer i'm interning at sandia national laboratories in albuquerque, nm, working on dataflow architecture simulation by modeling how general-purpose programs execute on spatial accelerators and exploring instruction-level optimizations using the structural simulation toolkit (sst).
-      this is really exciting to me since i have enjoyed taking cs250 and cs252 at purdue and i want to apply those classes toward an actual project.
-    </p>
-<p>i also do undergraduate research with rtx through purdue's the data mine,
-simulating rf signals for downstream classification models, and occasionally i
+studying computer science on the systems programming track at purdue (graduating spring 2027). i write a lot of c and c++, and i'm most
+interested in systems programming and compilers. i have built things in c and c++ like a unix shell, a malloc implementation, and an http server.</p>
+    <p>i'm a year-round compiler research intern at sandia national laboratories in the scalable computer architectures group.
+i write llvm passes in c++ that pull the loop structure out of general-purpose programs and turn it into control/data-flow graphs
+for llyr, a spatial dataflow accelerator modeled in the structural simulation toolkit (sst). i spent the summer on-site in
+albuquerque and have kept working on it through the school year. it's been a great way to put what i learned in cs250 and cs252 toward an actual project.</p>
+    <p>before that, i spent a year doing undergraduate research with rtx through purdue's the data mine,
+simulating rf signals to train a signal classification model, and occasionally i
 build things for fun. for example, i have made a <a href="https://www.youtube.com/watch?v=PvIkpahSdOw" target="_blank" rel="noopener noreferrer">bad apple!!</a> renderer in spectrograms.</p>
+    <p>this site is where i post things i find interesting. check github or linkedin for more of my work.</p>
   </div>
 </div>
 
     <div class="block">
       <div class="prompt"><span class="user">jnguyen@purdue</span>:<span class="path">~</span>$ <span class="cmd">cat .plan</span></div>
-      <div class="output">
-        <p>right now I'm focusing on wrapping up the semester, studying for my finals, and preparing for my internship at Sandia this summer.</p>
+      <div class="output" id="plan-out">
+        <p>right now i'm getting through fall finals and heading into my last semester at purdue.
+i'm still working on llvm passes for sandia's dataflow accelerator work during the school year.</p>
       </div>
     </div>
 
@@ -203,7 +206,6 @@ build things for fun. for example, i have made a <a href="https://www.youtube.co
       <div class="prompt"><span class="user">jnguyen@purdue</span>:<span class="path">~</span>$ <span class="cmd">ls</span></div>
       <div class="ls-row">
         <a href="posts.html"                                class="ls-dir">posts/</a>
-        <a href="courses.html"                              class="ls-dir">courses/</a>
         <a href="resume.html"                               class="ls-file">resume(1)</a>
         <a href="https://github.com/jnguyen727"   target="_blank" class="ls-exec">github</a>
         <a href="https://linkedin.com/in/jnguyen727" target="_blank" class="ls-exec">linkedin</a>
@@ -251,27 +253,15 @@ build things for fun. for example, i have made a <a href="https://www.youtube.co
 
     const LS_HTML = `<div class="ls-row">
       <a href="posts.html" class="ls-dir">posts/</a>
-      <a href="courses.html" class="ls-dir">courses/</a>
       <a href="resume.html" class="ls-file">resume(1)</a>
       <a href="https://github.com/jnguyen727" target="_blank" class="ls-exec">github</a>
       <a href="https://linkedin.com/in/jnguyen727" target="_blank" class="ls-exec">linkedin</a>
       <a href="mailto:nguye875@purdue.edu" class="ls-exec">mail</a>
     </div>`;
 
-    const ABOUT_HTML = `
-      <p>Hi, I'm Johnny Nguyen, a first-generation CS student from Fort Wayne, Indiana,
-studying Computer Science on the Systems Programming track at Purdue. I write a lot of C and C++, and I'm most
-interested in systems programming. I have built low-level systems things like a Unix shell, a malloc implementation, and an HTTP server from scratch.</p>
-      <p>This summer I'm interning at Sandia National Laboratories in Albuquerque, NM, working on dataflow architecture simulation by modeling how general-purpose programs execute on spatial accelerators and exploring instruction-level optimizations using the Structural Simulation Toolkit (SST).</p>
-      <p>I also do undergraduate research with RTX through Purdue's The Data Mine,
-simulating RF signals for downstream classification models, and occasionally I
-build things for fun. For example, I have made a Bad Apple!! renderer in spectrograms.</p>
-      <p>This site is where I post things I find interesting. Check GitHub or LinkedIn
-for more of my work.</p>`;
-
-    const PLAN_HTML = `<p>Finishing sophomore year at Purdue. Starting my internship at Sandia National
-Laboratories this summer — working on dataflow accelerator simulation with SST.
-Still active on the RTX Data Mine RF simulation project.</p>`;
+    // `cat about.txt` / `cat .plan` print the same text that's shown on the page
+    const ABOUT_HTML = document.getElementById('about-out').innerHTML;
+    const PLAN_HTML  = document.getElementById('plan-out').innerHTML;
 
     const HELP_HTML = `<p style="color:#666">— available commands —</p>
 <p>&nbsp;&nbsp;<span style="color:#ddd">cat about.txt</span> &nbsp;&nbsp; about me</p>
@@ -350,7 +340,6 @@ Still active on the RTX Data Mine RF simulation project.</p>`;
       if (lo === 'pwd') return `<p>/home/jnguyen</p>`;
       if (lo === 'uname' || lo === 'uname -a') return `<p>Linux purdue 5.15.0-1 #1 SMP x86_64 GNU/Linux</p>`;
       if (lo === 'cd posts' || lo === 'cd posts/' || lo === 'open posts') { window.location.href = 'posts.html'; return null; }
-      if (lo === 'cd courses' || lo === 'cd courses/' || lo === 'open courses') { window.location.href = 'courses.html'; return null; }
       if (lo === 'man johnny' || lo === './resume' || lo === 'open resume' || lo === 'resume') { window.location.href = 'resume.html'; return null; }
       if (lo === 'github' || lo === 'open github') { window.open('https://github.com/jnguyen727','_blank'); return `<p>opening github...</p>`; }
       if (lo === 'linkedin' || lo === 'open linkedin') { window.open('https://linkedin.com/in/jnguyen727','_blank'); return `<p>opening linkedin...</p>`; }

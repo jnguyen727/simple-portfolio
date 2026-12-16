@@ -163,13 +163,13 @@
 
     <div class="section-title">SYNOPSIS</div>
     <div class="section-body">
-      <p><strong>johnny</strong> [--intern=sandia] [--research=rtx] [--track=systems-programming]</p>
+      <p><strong>johnny</strong> [--intern=sandia] [--focus=compilers] [--track=systems-programming]</p>
     </div>
 
     <div class="section-title">DESCRIPTION</div>
     <div class="section-body">
       <p>B.S. Computer Science candidate at Purdue University (Systems Programming track).</p>
-      <p>Interested in software related to defense, security, and aerospace.</p>
+      <p>Interested in compilers, HPC, and software related to defense, security, and aerospace.</p>
     </div>
 
     <div class="section-title">EDUCATION</div>
@@ -199,14 +199,19 @@
           <span>Albuquerque, NM</span>
         </div>
         <div class="entry-sub">
-          <span>Software Engineering Intern &mdash; TITANS SW Program</span>
-          <span>May 2026 &ndash; Aug 2026</span>
+          <span>Year-Round Compiler Research Intern &mdash; Scalable Computer Architectures</span>
+          <span>May 2026 &ndash; Present</span>
         </div>
         <ul class="bullets">
-          <li>Selected for Sandia's TITANS Software Engineering program, contributing to national
-              security and advanced systems research.</li>
-          <li>Assigned to project simulating general-purpose program execution on dataflow
-              accelerators for high-performance computing research.</li>
+          <li>Selected through Sandia's TITANS Software Engineering program; continued year-round
+              in the Scalable Computer Architectures group.</li>
+          <li>Sole developer of an LLVM 18 pass pipeline in C++ that extracts loop structures from
+              general-purpose programs and emits control/data-flow graphs (CDFGs) as Graphviz DOT
+              for the Llyr spatial dataflow accelerator in the Structural Simulation Toolkit (SST).</li>
+          <li>Resolved a long-standing loop-nest restart semantics problem and designed synchronization
+              for nested loops under FIFO edge semantics.</li>
+          <li>Work is being integrated into the main SST repository for lab-wide R&amp;D use;
+              wrote developer documentation and design writeups for the pipeline.</li>
         </ul>
       </div>
 
@@ -217,15 +222,16 @@
         </div>
         <div class="entry-sub">
           <span>Undergraduate Researcher &mdash; Simulation Team</span>
-          <span>Aug 2025 &ndash; Present</span>
+          <span>Aug 2025 &ndash; May 2026</span>
         </div>
         <ul class="bullets">
-          <li>Simulating RF signals using TorchSig, NumPy, and SciPy; applying transformations
+          <li>Simulated RF signals using TorchSig, NumPy, and SciPy; applied transformations
               and distortions to enhance data realism for downstream classification tasks.</li>
-          <li>Generating and visualizing time&ndash;frequency spectrograms from simulated signals
-              to prepare datasets for future signal classification models.</li>
-          <li>Collaborating in Agile sprints under RTX mentorship; aligning RF simulations with
-              research direction for integration in an upcoming F-16 flight test.</li>
+          <li>Built time&ndash;frequency spectrogram datasets from simulated signals and validated a
+              YOLO-based CNN classifier against live PlutoSDR captures.</li>
+          <li>Collaborated in Agile sprints under RTX mentorship; aligned RF simulations with
+              research direction for integration in an F-16 flight test.</li>
+          <li>Presented results at the 2026 Data Mine Corporate Partners Symposium.</li>
         </ul>
       </div>
 
@@ -249,6 +255,21 @@
 
     <div class="section-title">PROJECTS</div>
     <div class="section-body">
+      <div class="entry">
+        <div class="entry-header">
+          <span>Interactive Projection System &nbsp;<a href="https://www.youtube.com/watch?v=wg0pgJiH3wk" target="_blank" rel="noopener noreferrer">[demo]</a></span>
+          <span>Fall 2026</span>
+        </div>
+        <div class="entry-sub"><span>Raspberry Pi, Computer Vision &mdash; team project, CS 48900 Embedded Systems</span></div>
+        <ul class="bullets">
+          <li>Team prototype that tracks a user's hand with a camera and turns gestures into
+              cursor control on a projector-displayed screen.</li>
+          <li>Built the AI hand-detection prototype that drives gesture input.</li>
+          <li>Ran extensive manual testing and refined camera-to-projection screen calibration
+              so on-screen input lines up with the projected display.</li>
+        </ul>
+      </div>
+
       <div class="entry">
         <div class="entry-header">
           <span>UNIX Shell Interpreter</span>
@@ -289,6 +310,9 @@
       <p class="option-flag">--languages=&lt;lang&gt;</p>
       <div class="option-body">C++, C, Java, Python, JavaScript, HTML/CSS</div>
 
+      <p class="option-flag">--compilers=&lt;tool&gt;</p>
+      <div class="option-body">LLVM 18, SST, Graphviz/DOT, LaTeX/TikZ</div>
+
       <p class="option-flag">--systems=&lt;tool&gt;</p>
       <div class="option-body">Linux, Git, GDB, Valgrind, Flex/Bison, Bash, Make,
         fork/exec/pipe, signal handling, mutex/threading, Agile/Scrum</div>
@@ -314,7 +338,7 @@
 
     <div class="man-footer">
       <span>Purdue University</span>
-      <span>April 2026</span>
+      <span>December 2026</span>
       <span>JOHNNY(1)</span>
     </div>
   </div>
