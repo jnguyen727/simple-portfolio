@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>~/posts — Johnny Nguyen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #060912;
-      color: #c8e8f4;
-      font-family: 'Courier New', Courier, monospace;
+      background-color: #fbfbfa;
+      color: #16181d;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       margin: 0;
       padding: 0;
       font-size: 0.95rem;
@@ -23,88 +26,90 @@
     nav {
       margin-bottom: 2rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #0e2030;
+      border-bottom: 1px solid #e1e3df;
     }
-    nav a { color: #2a4a5a; text-decoration: none; margin-right: 1.5rem; }
-    nav a:hover { color: #7ec8e3; }
-    .prompt { color: #2a4a5a; margin-bottom: 0.25rem; }
-    .prompt .user { color: #7ec8e3; text-shadow: 0 0 10px rgba(126,200,227,0.6); }
-    .prompt .path { color: #4a90a8; text-shadow: 0 0 7px rgba(74,144,168,0.5); }
-    .ls-total { color: #1a3040; margin-bottom: 0.25rem; }
+    nav a { color: #5d6b60; text-decoration: none; margin-right: 1.5rem; }
+    nav a:hover { color: #0b57d0; }
+    .prompt { color: #5d6b60; margin-bottom: 0.25rem; }
+    .prompt .user { color: #0b57d0;  }
+    .prompt .path { color: #a1400b;  }
+    .ls-total { color: #5d6b60; margin-bottom: 0.25rem; }
     .ls-row { display: flex; align-items: baseline; gap: 0; white-space: pre; margin-bottom: 0.1rem; }
-    .perms  { color: #1e3040; margin-right: 1ch; }
-    .links  { color: #2a4050; width: 2ch; text-align: right; margin-right: 1ch; }
-    .owner  { color: #3a6070; width: 8ch; margin-right: 1ch; }
-    .group  { color: #3a6070; width: 7ch; margin-right: 1ch; }
-    .size   { color: #2a5060; width: 5ch; text-align: right; margin-right: 1ch; }
-    .mdate  { color: #2a4050; width: 12ch; margin-right: 1ch; }
-    .filename a { color: #7ec8e3; text-decoration: none; text-shadow: 0 0 6px rgba(126,200,227,0.35); }
+    .perms  { color: #5d6b60; margin-right: 1ch; }
+    .links  { color: #5d6b60; width: 2ch; text-align: right; margin-right: 1ch; }
+    .owner  { color: #5d6b60; width: 8ch; margin-right: 1ch; }
+    .group  { color: #5d6b60; width: 7ch; margin-right: 1ch; }
+    .size   { color: #5d6b60; width: 5ch; text-align: right; margin-right: 1ch; }
+    .mdate  { color: #5d6b60; width: 14ch; margin-right: 1ch; }
+    .ls-row > span:not(.comment) { flex-shrink: 0; }
+    .comment { flex: 1 1 auto; min-width: 0; }
+    .filename a { color: #0b57d0; text-decoration: none;  }
     .filename a:hover { text-decoration: underline; }
-    .comment { color: #1a3040; margin-left: 2ch; white-space: normal; }
+    .comment { color: #5d6b60; margin-left: 2ch; white-space: normal; }
     #cmd-input {
       background: transparent; border: none; outline: none;
-      color: #e8f4f8;
-      font-family: 'Courier New', Courier, monospace;
+      color: #16181d;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 0.95rem; caret-color: transparent; width: 0; min-width: 0;
     }
-    .cursor-block { display: inline-block; width: 0.55em; height: 1.05em; background: #7ec8e3; vertical-align: text-bottom; }
+    .cursor-block { display: inline-block; width: 0.55em; height: 1.05em; background: #0b57d0; vertical-align: text-bottom; }
     .cursor-active  { animation: cursor-blink 1s step-start infinite; }
     .cursor-inactive { opacity: 0.2; animation: none; }
     @keyframes cursor-blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-    .error { color: #5bacc4; }
+    .error { color: #b00064; }
     .history-block { margin-bottom: 1.5rem; }
-    .output { color: #c8e8f4; }
+    .output { color: #16181d; }
     .output p { margin: 0 0 0.4rem 0; }
     .ls-scroll { overflow-x: auto; }
     footer {
       margin-top: 3rem;
       padding-top: 1rem;
-      border-top: 1px solid #0e2030;
+      border-top: 1px solid #e1e3df;
       font-size: 0.85rem;
-      color: #1a3040;
+      color: #5d6b60;
     }
     #statusline {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(6,9,18,0.95);
-      border-top: 1px solid #0e2030;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid #e1e3df;
       font-size: 0.8rem; padding: 0.25rem 1.5rem;
       display: flex; justify-content: space-between;
-      color: #2a4a5a; z-index: 10000;
-      font-family: 'Courier New', Courier, monospace;
+      color: #5d6b60; z-index: 10000;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
     }
-    #statusline .mode { color: #7ec8e3; font-weight: bold; }
+    #statusline .mode { color: #0b57d0; font-weight: bold; }
     #cmdline {
       display: none;
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(6,9,18,0.95);
-      border-top: 1px solid #0e2030;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid #e1e3df;
       font-size: 0.8rem; padding: 0.25rem 1.5rem;
-      color: #c8e8f4; z-index: 10001;
-      font-family: 'Courier New', Courier, monospace;
+      color: #16181d; z-index: 10001;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
     }
     #colon-input {
       background: transparent; border: none; outline: none;
-      color: #c8e8f4; font-family: inherit; font-size: inherit;
-      caret-color: #7ec8e3; width: 80%;
+      color: #16181d; font-family: inherit; font-size: inherit;
+      caret-color: #0b57d0; width: 80%;
     }
     #controls {
       position: fixed;
       top: 1rem; right: 1.5rem;
-      background: rgba(6,9,18,0.92);
-      border: 1px solid #0e2030;
-      color: #2a4a5a;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid #e1e3df;
+      color: #5d6b60;
       font-size: 0.78rem;
       padding: 0.5rem 0.75rem;
       line-height: 2;
       user-select: none;
       z-index: 10000;
     }
-    #controls kbd { color: #3a6070; font-family: 'Courier New', Courier, monospace; }
+    #controls kbd { color: #5d6b60; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; }
     ::-webkit-scrollbar { width: 3px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #1e3a4a; }
+    ::-webkit-scrollbar-thumb { background: #5d6b60; }
     @media (max-width: 700px) {
       .terminal { width: 92%; margin: 1.5rem auto; padding-bottom: 3rem; }
       body { font-size: 0.85rem; }
@@ -121,12 +126,13 @@
     <nav>
       <a href="index.html">~/index.html</a>
       <a href="resume.html">~/resume</a>
+      <a href="talks/sstug-2026.html">~/talks</a>
       <a href="https://github.com/jnguyen727" target="_blank">github</a>
     </nav>
 
     <div class="prompt"><span class="user">jnguyen@purdue</span>:<span class="path">~/posts</span>$ ls -l</div>
 
-    <div class="ls-total">total 1</div>
+    <div class="ls-total">total 2</div>
 
     <div class="ls-scroll"><div class="ls-row">
       <span class="perms">-rw-r--r--</span>
@@ -137,6 +143,16 @@
       <span class="mdate"> Nov  4  2025 </span>
       <span class="filename"><a href="posts/sandia.html">sandia.html</a></span>
       <span class="comment"># Excited to Join Sandia National Laboratories</span>
+    </div>
+    <div class="ls-row">
+      <span class="perms">-rw-r--r--</span>
+      <span class="links">1</span>
+      <span class="owner">jnguyen </span>
+      <span class="group">purdue </span>
+      <span class="size"> 1.9M</span>
+      <span class="mdate"> Sep 22  2026 </span>
+      <span class="filename"><a href="talks/sstug-2026.html">sstug-2026.pdf</a></span>
+      <span class="comment"># talk: Simulation of General-Purpose Programs on Data Flow Accelerators</span>
     </div></div>
 
     <div id="history" style="margin-top:0.75rem;"></div>
@@ -167,7 +183,7 @@
 
     function resizeInput() { input.style.width = input.value.length + 'ch'; }
 
-    const LS_HTML = `<div class="ls-total">total 1</div>
+    const LS_HTML = `<div class="ls-total">total 2</div>
 <div class="ls-row">
   <span class="perms">-rw-r--r--</span>
   <span class="links">1</span>
@@ -177,15 +193,26 @@
   <span class="mdate"> Nov  4  2025 </span>
   <span class="filename"><a href="posts/sandia.html">sandia.html</a></span>
   <span class="comment"># Excited to Join Sandia National Laboratories</span>
+</div>
+<div class="ls-row">
+  <span class="perms">-rw-r--r--</span>
+  <span class="links">1</span>
+  <span class="owner">jnguyen </span>
+  <span class="group">purdue </span>
+  <span class="size"> 1.9M</span>
+  <span class="mdate"> Sep 22  2026 </span>
+  <span class="filename"><a href="talks/sstug-2026.html">sstug-2026.pdf</a></span>
+  <span class="comment"># talk: Simulation of General-Purpose Programs on Data Flow Accelerators</span>
 </div>`;
 
-    const HELP_HTML = `<p style="color:#666">— available commands —</p>
-<p>&nbsp;&nbsp;<span style="color:#ddd">ls -l</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; list posts</p>
-<p>&nbsp;&nbsp;<span style="color:#ddd">open sandia.html</span> &nbsp;&nbsp;&nbsp; read post</p>
-<p>&nbsp;&nbsp;<span style="color:#ddd">cd ~</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; go home</p>
-<p>&nbsp;&nbsp;<span style="color:#ddd">man johnny</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; open resume</p>
-<p>&nbsp;&nbsp;<span style="color:#ddd">clear</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; clear terminal</p>
-<p style="color:#444; margin-top:0.5rem">j/k · Ctrl+d/u · gg/G &nbsp;·&nbsp; <span style="color:#555">Esc</span> then <span style="color:#555">:</span> for vim commands</p>`;
+    const HELP_HTML = `<p style="color:#5d6b60">— available commands —</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">ls -l</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; list posts</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">open sandia.html</span> &nbsp;&nbsp;&nbsp; read post</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">open sstug</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; talk slides</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">cd ~</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; go home</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">man johnny</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; open resume</p>
+<p>&nbsp;&nbsp;<span style="color:#16181d">clear</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; clear terminal</p>
+<p style="color:#5d6b60; margin-top:0.5rem">j/k · Ctrl+d/u · gg/G &nbsp;·&nbsp; <span style="color:#5d6b60">Esc</span> then <span style="color:#5d6b60">:</span> for vim commands</p>`;
 
     let cmdHistory = [], histIdx = -1, mode = 'normal';
 
@@ -207,7 +234,7 @@
 
     function showStatusMsg(msg, ms) {
       const prev = statusLeft.textContent, prevColor = statusLeft.style.color;
-      statusLeft.style.color = '#5bacc4';
+      statusLeft.style.color = '#b00064';
       statusLeft.textContent = msg;
       setTimeout(() => { statusLeft.textContent = prev; statusLeft.style.color = prevColor; }, ms);
     }
@@ -246,18 +273,19 @@
       if (lo === 'ls' || lo === 'ls -l' || lo === 'ls -la') return LS_HTML;
       if (lo === 'help' || lo === '--help') return HELP_HTML;
       if (lo === 'open sandia.html' || lo === 'cat sandia.html') { window.location.href = 'posts/sandia.html'; return null; }
+      if (lo === 'open sstug-2026.pdf' || lo === 'open sstug' || lo === 'cd talks' || lo === 'cd ~/talks') { window.location.href = 'talks/sstug-2026.html'; return null; }
       if (lo === 'cd ~' || lo === 'cd' || lo === 'cd ..' || lo === 'cd home') { window.location.href = 'index.html'; return null; }
       if (lo === 'man johnny' || lo === 'open resume') { window.location.href = 'resume.html'; return null; }
       if (lo === 'clear') { history.innerHTML = ''; return ''; }
       if (lo === 'whoami') return `<p>jnguyen</p>`;
       if (lo === 'pwd') return `<p>/home/jnguyen/posts</p>`;
-      return `<p class="error">bash: ${cmd}: command not found &nbsp; (try <span style="color:#ddd">help</span>)</p>`;
+      return `<p class="error">bash: ${cmd}: command not found &nbsp; (try <span style="color:#16181d">help</span>)</p>`;
     }
 
     function appendBlock(cmdText, outputHTML) {
       const block = document.createElement('div');
       block.className = 'history-block';
-      block.innerHTML = `<div class="prompt">${PROMPT} <span style="color:#ddd">${cmdText}</span></div><div class="output">${outputHTML}</div>`;
+      block.innerHTML = `<div class="prompt">${PROMPT} <span style="color:#16181d">${cmdText}</span></div><div class="output">${outputHTML}</div>`;
       history.appendChild(block);
       window.scrollTo(0, document.body.scrollHeight);
     }

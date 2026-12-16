@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>johnny(1) - Manual Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #060912;
-      color: #c8e8f4;
-      font-family: 'Courier New', Courier, monospace;
+      background-color: #fbfbfa;
+      color: #16181d;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       margin: 0;
       padding: 0;
       font-size: 0.95rem;
@@ -29,19 +32,19 @@
     .man-footer {
       margin-top: 2rem;
       margin-bottom: 0;
-      color: #2a4a5a;
+      color: #5d6b60;
       font-weight: normal;
     }
     .section-title {
-      color: #7ec8e3;
-      text-shadow: 0 0 8px rgba(126,200,227,0.35);
+      color: #0b57d0;
+      
       font-weight: bold;
       margin-top: 1.75rem;
       margin-bottom: 0.25rem;
     }
     .section-body {
       padding-left: 2rem;
-      color: #c8e8f4;
+      color: #16181d;
     }
     .section-body p {
       margin: 0.15rem 0;
@@ -52,13 +55,13 @@
     .entry-header {
       display: flex;
       justify-content: space-between;
-      color: #e8f4f8;
+      color: #16181d;
       font-weight: bold;
     }
     .entry-sub {
       display: flex;
       justify-content: space-between;
-      color: #3a6070;
+      color: #5d6b60;
       font-style: italic;
       margin-bottom: 0.3rem;
     }
@@ -71,73 +74,73 @@
       content: "- ";
     }
     .bullets li {
-      color: #c8e8f4;
+      color: #16181d;
       margin-bottom: 0.15rem;
     }
     .option-flag {
-      color: #7ec8e3;
+      color: #0b57d0;
       font-weight: bold;
     }
     .option-body {
       padding-left: 2rem;
-      color: #c8e8f4;
+      color: #16181d;
       margin-bottom: 0.5rem;
     }
     nav {
       text-align: center;
       margin-bottom: 2rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #333;
+      border-bottom: 1px solid #e1e3df;
     }
     nav a {
-      color: #aaa;
+      color: #5d6b60;
       text-decoration: none;
       margin: 0 1rem;
     }
-    nav a:hover { color: #7ec8e3; }
-    a { color: #3a6070; }
-    a:hover { color: #7ec8e3; }
-    .bugs { font-style: italic; color: #2a4a5a; }
+    nav a:hover { color: #0b57d0; }
+    a { color: #5d6b60; }
+    a:hover { color: #0b57d0; }
+    .bugs { font-style: italic; color: #5d6b60; }
     .cursor-line {
-      background-color: rgba(126,200,227,0.05);
-      box-shadow: inset 3px 0 0 #7ec8e3;
+      background-color: rgba(11,87,208,0.06);
+      box-shadow: inset 3px 0 0 #0b57d0;
     }
     #controls {
       position: fixed;
       top: 1rem; right: 1.5rem;
-      background: rgba(6,9,18,0.92);
-      border: 1px solid #0e2030;
-      color: #2a4a5a;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid #e1e3df;
+      color: #5d6b60;
       font-size: 0.8rem;
       padding: 0.5rem 0.75rem;
       line-height: 2;
       user-select: none;
       z-index: 10000;
     }
-    #controls kbd { color: #4a90a8; font-family: 'Courier New', Courier, monospace; }
+    #controls kbd { color: #a1400b; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; }
     #statusline {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(6,9,18,0.95);
-      border-top: 1px solid #0e2030;
-      color: #2a4a5a;
-      font-family: 'Courier New', Courier, monospace;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid #e1e3df;
+      color: #5d6b60;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 0.85rem;
       padding: 0.3rem 1.5rem;
       display: flex;
       justify-content: space-between;
       z-index: 10000;
     }
-    #statusline .mode { color: #7ec8e3; font-weight: bold; }
+    #statusline .mode { color: #0b57d0; font-weight: bold; }
     ::-webkit-scrollbar { width: 3px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #1e3a4a; }
+    ::-webkit-scrollbar-thumb { background: #5d6b60; }
     #cmd-input {
       background: transparent; border: none; outline: none;
-      color: #e8f4f8;
-      font-family: 'Courier New', Courier, monospace;
+      color: #16181d;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       font-size: 0.85rem; width: 8rem;
-      caret-color: #7ec8e3; display: none;
+      caret-color: #0b57d0; display: none;
     }
     body { padding-bottom: 2.5rem; }
   </style>
@@ -147,6 +150,7 @@
     <nav>
       <a href="index.html">index.html</a>
       <a href="posts.html">posts.html</a>
+      <a href="talks/sstug-2026.html">talks/</a>
       <a href="https://github.com/jnguyen727" target="_blank">github</a>
     </nav>
 
@@ -301,6 +305,21 @@
               pipelines.</li>
           <li>Simulated frequency-aligned RF signals from image brightness data, achieving
               precise carrier mapping from 100 Hz to 12 kHz with real-time playback fidelity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">TALKS</div>
+    <div class="section-body">
+      <div class="entry">
+        <div class="entry-header">
+          <span>Simulation of General-Purpose Programs on Data Flow Accelerators &nbsp;<a href="talks/sstug-2026.html">[slides]</a></span>
+          <span>Sep 2026</span>
+        </div>
+        <div class="entry-sub"><span>SST User Group (SSTUG) &mdash; with Clay Hughes, Jon Berry &amp; Cindy Phillips</span></div>
+        <ul class="bullets">
+          <li>Presented the LLVM pass that extracts data-flow graphs from C++ loop bodies for sst-llyr,
+              and the orchestration, loop-tile and loop-body graphs it emits.</li>
         </ul>
       </div>
     </div>

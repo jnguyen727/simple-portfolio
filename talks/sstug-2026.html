@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation of General-Purpose Programs on Data Flow Accelerators · SSTUG 2026 · Johnny Nguyen</title>
+  <meta name="description" content="Slides from Johnny Nguyen's SST User Group talk (Sep 22, 2026): an LLVM pass that extracts data-flow graphs from C++ loop bodies for the Llyr dataflow accelerator in SST.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ir.css">
+  <style>
+    .deck { display: flex; flex-direction: column; gap: 12px; }
+    .track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+             border: 1px solid var(--line); border-radius: 6px; background: var(--panel); scrollbar-width: none; }
+    .track::-webkit-scrollbar { display: none; }
+    .track:focus-visible { outline: 2px solid var(--kw); outline-offset: 3px; }
+    .track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+    .track img { display: block; width: 100%; height: auto; aspect-ratio: 1467 / 825; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+    .bar button { min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; color: var(--ink);
+                  background: var(--panel); border: 1.5px solid var(--ink); border-radius: 4px; cursor: pointer; }
+    .bar button:hover { background: var(--ink); color: var(--panel); }
+    .bar button:disabled { opacity: 0.35; cursor: default; background: var(--panel); color: var(--ink); }
+    .now { flex: 1 1 260px; text-align: center; font-size: 14px; }
+    @media (max-width: 600px) {
+      .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bar .now { grid-column: 1 / -1; grid-row: 1; }
+      .bar #next { justify-self: end; }
+      .bar #prev { justify-self: start; }
+    }
+    .idx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px 20px; font-size: 13.5px; }
+    .idx a { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 12px; padding: 5px 0; color: var(--ink); text-decoration: none; }
+    .idx a span:first-child { color: var(--muted); text-align: right; }
+    .idx a:hover span:last-child, .idx a[aria-current="true"] span:last-child { color: var(--kw); text-decoration: underline; }
+    .tldr { display: flex; flex-direction: column; gap: 10px; max-width: 78ch; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="file"><strong><a href="../index.html">johnny.ll</a></strong><span>talks/sstug-2026.ll</span></div>
+  <nav>
+    <a href="../index.html">~/</a>
+    <a href="../posts.html">posts/</a>
+    <a href="../resume.html">resume(1)</a>
+    <a href="https://github.com/jnguyen727" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
+
+<main>
+  <div>
+    <p class="c" style="margin-bottom: 10px; font-size: 14px">; talk · sst user group (sstug) · 2026-09-22 · SAND2026-26644PE</p>
+    <h1 style="max-width: 30ch">Simulation of General-Purpose Programs on Data Flow Accelerators</h1>
+    <p style="margin-top: 14px">johnny nguyen, clay hughes, jon berry &amp; cindy phillips <span class="c">· sandia national laboratories</span></p>
+    <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 24px"><a href="sstug-2026/slides.pdf">[download slides, pdf 1.9 MB]</a><a href="../index.html">[← home]</a></p>
+  </div>
+
+  <section class="deck" aria-label="Slides" aria-roledescription="carousel">
+    <div class="track" id="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+      <figure id="slide-1" data-title="title slide"><img src="sstug-2026/slide-01.webp" width="1467" height="825" alt="Slide 1: title slide, Simulation of General-Purpose Programs on Data Flow Accelerators, SSTUG 09/22/2026" decoding="async"></figure>
+      <figure id="slide-2" data-title="motivation: evaluating spatial architectures for hpc"><img src="sstug-2026/slide-02.webp" width="1467" height="825" alt="Slide 2: motivation: evaluating spatial architectures for hpc" decoding="async"></figure>
+      <figure id="slide-3" data-title="goal: extract data-flow graphs from c++ loop bodies for sst-llyr"><img src="sstug-2026/slide-03.webp" width="1467" height="825" alt="Slide 3: goal: extract data-flow graphs from c++ loop bodies for sst-llyr" loading="lazy" decoding="async"></figure>
+      <figure id="slide-4" data-title="llvm: c++ to llvm ir with clang"><img src="sstug-2026/slide-04.webp" width="1467" height="825" alt="Slide 4: llvm: c++ to llvm ir with clang" loading="lazy" decoding="async"></figure>
+      <figure id="slide-5" data-title="managing complexity: 2×2 unrolled strassen"><img src="sstug-2026/slide-05.webp" width="1467" height="825" alt="Slide 5: managing complexity: 2×2 unrolled strassen" loading="lazy" decoding="async"></figure>
+      <figure id="slide-6" data-title="recursive mixed-integer programming"><img src="sstug-2026/slide-06.webp" width="1467" height="825" alt="Slide 6: recursive mixed-integer programming" loading="lazy" decoding="async"></figure>
+      <figure id="slide-7" data-title="what graphs are emitted?"><img src="sstug-2026/slide-07.webp" width="1467" height="825" alt="Slide 7: what graphs are emitted?" loading="lazy" decoding="async"></figure>
+      <figure id="slide-8" data-title="an example: offload_presentation"><img src="sstug-2026/slide-08.webp" width="1467" height="825" alt="Slide 8: an example: offload_presentation" loading="lazy" decoding="async"></figure>
+      <figure id="slide-9" data-title="demo: the pass&#x27;s source tree"><img src="sstug-2026/slide-09.webp" width="1467" height="825" alt="Slide 9: demo: the pass&#x27;s source tree" loading="lazy" decoding="async"></figure>
+      <figure id="slide-10" data-title="demo: running the pass"><img src="sstug-2026/slide-10.webp" width="1467" height="825" alt="Slide 10: demo: running the pass" loading="lazy" decoding="async"></figure>
+      <figure id="slide-11" data-title="demo: emitted .dot and .llyr.csv files"><img src="sstug-2026/slide-11.webp" width="1467" height="825" alt="Slide 11: demo: emitted .dot and .llyr.csv files" loading="lazy" decoding="async"></figure>
+      <figure id="slide-12" data-title="actual result: loop body"><img src="sstug-2026/slide-12.webp" width="1467" height="825" alt="Slide 12: actual result: loop body" loading="lazy" decoding="async"></figure>
+      <figure id="slide-13" data-title="thank you! questions?"><img src="sstug-2026/slide-13.webp" width="1467" height="825" alt="Slide 13: thank you! questions?" loading="lazy" decoding="async"></figure>
+      <figure id="slide-14" data-title="future work: placed dataflow graph"><img src="sstug-2026/slide-14.webp" width="1467" height="825" alt="Slide 14: future work: placed dataflow graph" loading="lazy" decoding="async"></figure>
+      <figure id="slide-15" data-title="actual result: loop tile"><img src="sstug-2026/slide-15.webp" width="1467" height="825" alt="Slide 15: actual result: loop tile" loading="lazy" decoding="async"></figure>
+      <figure id="slide-16" data-title="actual result: orchestration"><img src="sstug-2026/slide-16.webp" width="1467" height="825" alt="Slide 16: actual result: orchestration" loading="lazy" decoding="async"></figure>
+      <figure id="slide-17" data-title="mapping applications to dataflow architectures"><img src="sstug-2026/slide-17.webp" width="1467" height="825" alt="Slide 17: mapping applications to dataflow architectures" loading="lazy" decoding="async"></figure>
+      <figure id="slide-18" data-title="hardware description"><img src="sstug-2026/slide-18.webp" width="1467" height="825" alt="Slide 18: hardware description" loading="lazy" decoding="async"></figure>
+      <figure id="slide-19" data-title="mapping software to hardware"><img src="sstug-2026/slide-19.webp" width="1467" height="825" alt="Slide 19: mapping software to hardware" loading="lazy" decoding="async"></figure>
+      <figure id="slide-20" data-title="mapping software to hardware, zoomed in"><img src="sstug-2026/slide-20.webp" width="1467" height="825" alt="Slide 20: mapping software to hardware, zoomed in" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="bar">
+      <button type="button" id="prev" aria-label="Previous slide">← prev</button>
+      <div class="now" aria-live="polite"><span class="c">slide</span> <span id="num">01</span><span class="c"> / 20 ·</span> <span id="cap"></span></div>
+      <button type="button" id="next" aria-label="Next slide">next →</button>
+    </div>
+    <p class="c" style="font-size: 13px; text-align: center">; ← → or h / l to flip · swipe on a phone</p>
+  </section>
+
+  <div class="grid2">
+    <section aria-label="Summary">
+      <h2>; tl;dr</h2>
+      <div class="tldr">
+        <p>spatial dataflow accelerators run a program as a graph: the application's control/data-flow graph has to be embedded onto a hardware graph of processing elements and interconnect.</p>
+        <p>finding a good embedding is an optimization problem, and many formulations are np-hard. sandia's mapping work makes it tractable with mixed-integer programming over tile-based abstractions.</p>
+        <p>my part is the front end: an llvm pass that extracts data-flow graphs from c++ loop bodies for sst-llyr. it emits three graphs:</p>
+        <p style="padding-left: 2ch"><span class="lb">orchestration</span> <span class="c">; high-level cdfg of the tiles</span><br><span class="lb">loop_tile</span> <span class="c">; loop progression, index generation, iteration counts</span><br><span class="lb">loop_body</span> <span class="c">; the computation inside the loop</span></p>
+        <p>next up: mapper modules that embed those graphs onto the pe grid.</p>
+      </div>
+    </section>
+    <section aria-label="Slide index">
+      <h2>; slide index</h2>
+      <ol class="idx" id="idx">
+        <li><a href="#slide-1"><span>01</span><span>title slide</span></a></li>
+        <li><a href="#slide-2"><span>02</span><span>motivation: evaluating spatial architectures for hpc</span></a></li>
+        <li><a href="#slide-3"><span>03</span><span>goal: extract data-flow graphs from c++ loop bodies for sst-llyr</span></a></li>
+        <li><a href="#slide-4"><span>04</span><span>llvm: c++ to llvm ir with clang</span></a></li>
+        <li><a href="#slide-5"><span>05</span><span>managing complexity: 2×2 unrolled strassen</span></a></li>
+        <li><a href="#slide-6"><span>06</span><span>recursive mixed-integer programming</span></a></li>
+        <li><a href="#slide-7"><span>07</span><span>what graphs are emitted?</span></a></li>
+        <li><a href="#slide-8"><span>08</span><span>an example: offload_presentation</span></a></li>
+        <li><a href="#slide-9"><span>09</span><span>demo: the pass&#x27;s source tree</span></a></li>
+        <li><a href="#slide-10"><span>10</span><span>demo: running the pass</span></a></li>
+        <li><a href="#slide-11"><span>11</span><span>demo: emitted .dot and .llyr.csv files</span></a></li>
+        <li><a href="#slide-12"><span>12</span><span>actual result: loop body</span></a></li>
+        <li><a href="#slide-13"><span>13</span><span>thank you! questions?</span></a></li>
+        <li><a href="#slide-14"><span>14</span><span>future work: placed dataflow graph</span></a></li>
+        <li><a href="#slide-15"><span>15</span><span>actual result: loop tile</span></a></li>
+        <li><a href="#slide-16"><span>16</span><span>actual result: orchestration</span></a></li>
+        <li><a href="#slide-17"><span>17</span><span>mapping applications to dataflow architectures</span></a></li>
+        <li><a href="#slide-18"><span>18</span><span>hardware description</span></a></li>
+        <li><a href="#slide-19"><span>19</span><span>mapping software to hardware</span></a></li>
+        <li><a href="#slide-20"><span>20</span><span>mapping software to hardware, zoomed in</span></a></li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="end">; end of module · © 2026 johnny nguyen</footer>
+</main>
+
+<script>
+{
+  const track = document.getElementById('track');
+  const figs = [...track.querySelectorAll('figure')];
+  const links = [...document.querySelectorAll('#idx a')];
+  const num = document.getElementById('num'), cap = document.getElementById('cap');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -1, settled = false;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+
+  function show(i) {
+    if (i === cur) return;
+    cur = i;
+    num.textContent = pad(i + 1);
+    cap.textContent = figs[i].dataset.title;
+    prev.disabled = i === 0;
+    next.disabled = i === figs.length - 1;
+    links.forEach((a, j) => a.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    if (settled || location.hash) history.replaceState(null, '', '#slide-' + (i + 1));
+    settled = true;
+  }
+
+  function go(i, instant) {
+    i = Math.max(0, Math.min(figs.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: instant || calm.matches ? 'auto' : 'smooth' });
+    show(i);
+  }
+
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(at())); });
+  prev.addEventListener('click', () => go(at() - 1));
+  next.addEventListener('click', () => go(at() + 1));
+  links.forEach((a, j) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    go(j);
+    track.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  }));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'l') { e.preventDefault(); go(at() + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'h') { e.preventDefault(); go(at() - 1); }
+  });
+
+  addEventListener('resize', () => go(cur, true));
+  addEventListener('hashchange', () => {
+    const h = location.hash.match(/^#slide-(\d+)$/);
+    if (h) go(Number(h[1]) - 1);
+  });
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  const start = m ? Number(m[1]) - 1 : 0;
+  requestAnimationFrame(() => go(start, true));
+}
+</script>
+</body>
+</html>
