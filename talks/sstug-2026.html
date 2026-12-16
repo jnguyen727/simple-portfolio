@@ -50,9 +50,10 @@
 
 <main>
   <div>
-    <p class="c" style="margin-bottom: 10px; font-size: 14px">; talk · sst user group (sstug) · 2026-09-22 · SAND2026-26644PE</p>
+    <p class="c" style="margin-bottom: 10px; font-size: 14px">; talk i gave at the sst user group (sstug) · 2026-09-22 · SAND2026-26644PE</p>
     <h1 style="max-width: 30ch">Simulation of General-Purpose Programs on Data Flow Accelerators</h1>
-    <p style="margin-top: 14px">johnny nguyen, clay hughes, jon berry &amp; cindy phillips <span class="c">· sandia national laboratories</span></p>
+    <p style="margin-top: 14px">presented by johnny nguyen · my internship work at sandia national laboratories</p>
+    <p class="c" style="margin-top: 4px; font-size: 13px">; co-authors on the deck: clay hughes, jon berry &amp; cindy phillips</p>
     <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 24px"><a href="sstug-2026/slides.pdf">[download slides, pdf 1.9 MB]</a><a href="../index.html">[← home]</a></p>
   </div>
 
@@ -93,7 +94,7 @@
       <div class="tldr">
         <p>spatial dataflow accelerators run a program as a graph: the application's control/data-flow graph has to be embedded onto a hardware graph of processing elements and interconnect.</p>
         <p>finding a good embedding is an optimization problem, and many formulations are np-hard. sandia's mapping work makes it tractable with mixed-integer programming over tile-based abstractions.</p>
-        <p>my part is the front end: an llvm pass that extracts data-flow graphs from c++ loop bodies for sst-llyr. it emits three graphs:</p>
+        <p>the talk covers my internship work: an llvm pass that extracts data-flow graphs from c++ loop bodies for sst-llyr. it emits three graphs:</p>
         <p style="padding-left: 2ch"><span class="lb">orchestration</span> <span class="c">; high-level cdfg of the tiles</span><br><span class="lb">loop_tile</span> <span class="c">; loop progression, index generation, iteration counts</span><br><span class="lb">loop_body</span> <span class="c">; the computation inside the loop</span></p>
         <p>next up: mapper modules that embed those graphs onto the pe grid.</p>
       </div>
