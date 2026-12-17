@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/ir.css">
+  <link rel="stylesheet" href="assets/ir.css?v=6">
 </head>
 <body>
 
@@ -88,7 +88,7 @@
             <div class="c">; interactive projection system</div>
             <div class="c">; fall 2026 · cs 489 · raspberry pi</div>
             <div class="c">; camera → hand detection → cursor</div>
-            <video class="clip" width="640" height="360" muted loop playsinline preload="none"
+            <video class="clip" style="display: block; width: 100%; height: auto" width="640" height="360" muted loop playsinline preload="none"
                    poster="assets/clips/projection-loop-poster.webp"
                    aria-label="Clip: picking Snake from the projected menu, then steering the snake by pointing at the wall">
               <source src="assets/clips/projection-loop.mp4" type="video/mp4">
@@ -111,7 +111,7 @@
         <div><span class="lb">%bad_apple:</span> <span class="c">; preds = %projection, %shell</span></div>
         <div class="c">; bad apple!! rendered as rf spectrograms</div>
         <div class="c">; python · numpy · scipy · stft</div>
-        <video class="clip" width="600" height="360" muted loop playsinline preload="none"
+        <video class="clip" style="display: block; width: 100%; height: auto" width="600" height="360" muted loop playsinline preload="none"
                poster="assets/clips/bad-apple-loop-poster.webp"
                aria-label="Clip: Bad Apple!! silhouettes drawn as a spectrogram, frequency against time">
           <source src="assets/clips/bad-apple-loop.mp4" type="video/mp4">
