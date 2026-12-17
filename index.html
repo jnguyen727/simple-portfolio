@@ -20,9 +20,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="johnny.ll: define void @johnny_nguyen(), CS at Purdue, compiler research intern at Sandia, with a small loop-body data-flow graph.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/ir.css">
 </head>
 <body>
@@ -49,25 +48,26 @@
 
   <div class="grid2">
     <section class="panel" aria-label="About">
-      <div class="panel-head"><span>about.ll</span><span>-O2</span></div>
+      <div class="panel-head"><span>about.ll</span><span><span class="trace-hint">hover a line to trace it</span> · -O2</span></div>
       <div class="ir">
         <div><span><span class="c">; about.txt, lowered</span></span></div>
         <div><span><span class="kw">define</span> <span class="ty">void</span> <span class="fn">@about</span>() {</span></div>
         <div><span><span class="lb">entry:</span></span></div>
-        <div><span>  <span class="c">; first-generation cs student from fort wayne, indiana</span></span></div>
-        <div><span>  <span class="c">; systems programming track at purdue</span></span></div>
-        <div><span>  <span class="c">; built a unix shell, a malloc and an http server in c/c++</span></span></div>
+        <div data-src="purdue" tabindex="0"><span>  <span class="c">; first-generation cs student from fort wayne, indiana</span></span></div>
+        <div data-src="purdue" tabindex="0"><span>  <span class="c">; systems programming track at purdue</span></span></div>
+        <div data-src="shell" tabindex="0"><span>  <span class="c">; built a unix shell, a malloc and an http server in c/c++</span></span></div>
+        <div data-src="fun" tabindex="0"><span>  <span class="c">; also: a gesture-driven projector ui, bad apple!! as rf spectrograms</span></span></div>
         <div><span>  <span class="kw">br</span> <span class="ty">label</span> %sandia</span></div>
         <div><span> </span></div>
         <div><span><span class="lb">sandia:</span>                 <span class="c">; preds = %entry</span></span></div>
-        <div><span>  <span class="c">; year-round compiler research intern, sandia national labs</span></span></div>
-        <div><span>  <span class="c">; llvm passes: loops in → control/data-flow graphs out,</span></span></div>
-        <div><span>  <span class="c">; for llyr, a spatial dataflow accelerator in sst</span></span></div>
-        <div><span>  <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@emit_cdfg</span>(<span class="ty">ptr</span> <span class="fn">@llyr</span>)</span></div>
+        <div data-src="sandia" tabindex="0"><span>  <span class="c">; year-round compiler research intern, sandia national labs</span></span></div>
+        <div data-src="talk" tabindex="0"><span>  <span class="c">; llvm passes: loops in → control/data-flow graphs out,</span></span></div>
+        <div data-src="talk" tabindex="0"><span>  <span class="c">; for llyr, a spatial dataflow accelerator in sst</span></span></div>
+        <div data-src="cdfg" tabindex="0"><span>  <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@emit_cdfg</span>(<span class="ty">ptr</span> <span class="fn">@llyr</span>)</span></div>
         <div><span>  <span class="kw">br</span> <span class="ty">label</span> %plan</span></div>
         <div><span> </span></div>
         <div><span><span class="lb">plan:</span>                   <span class="c">; preds = %sandia</span></span></div>
-        <div><span>  <span class="c">; .plan: fall finals, then my last semester at purdue</span></span></div>
+        <div data-src="grad" tabindex="0"><span>  <span class="c">; .plan: fall finals, then my last semester at purdue</span></span></div>
         <div><span>  <span class="kw">ret</span> <span class="ty">void</span></span></div>
         <div><span>}</span></div>
       </div>
@@ -83,7 +83,7 @@
       <div class="split">
         <div>
           <div class="edge" aria-hidden="true"><svg width="12" height="30" viewBox="0 0 12 30"><line x1="6" y1="0" x2="6" y2="27" stroke="currentColor" stroke-width="1.5"/><path d="M1 22 L6 29 L11 22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-          <div class="bb">
+          <div class="bb" data-src="fun">
             <div class="lb">%projection:</div>
             <div class="c">; interactive projection system</div>
             <div class="c">; fall 2026 · cs 489 · raspberry pi</div>
@@ -93,7 +93,7 @@
         </div>
         <div>
           <div class="edge" aria-hidden="true"><svg width="12" height="30" viewBox="0 0 12 30"><line x1="6" y1="0" x2="6" y2="27" stroke="currentColor" stroke-width="1.5"/><path d="M1 22 L6 29 L11 22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-          <div class="bb">
+          <div class="bb" data-src="shell">
             <div class="lb">%shell:</div>
             <div class="c">; posix-style unix shell</div>
             <div class="c">; c++ · flex/bison · pipes, signals</div>
@@ -102,7 +102,7 @@
         </div>
       </div>
       <div class="edge" aria-hidden="true"><svg width="12" height="30" viewBox="0 0 12 30"><line x1="6" y1="0" x2="6" y2="27" stroke="currentColor" stroke-width="1.5"/><path d="M1 22 L6 29 L11 22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-      <div class="bb">
+      <div class="bb" data-src="fun">
         <div><span class="lb">%bad_apple:</span> <span class="c">; preds = %projection, %shell</span></div>
         <div class="c">; bad apple!! rendered as rf spectrograms</div>
         <div class="c">; python · numpy · scipy · stft</div>
@@ -118,7 +118,7 @@
 
   <section aria-label="Talks">
     <h2>; talks</h2>
-    <div class="panel">
+    <div class="panel" data-src="talk">
       <div class="panel-head"><span>talks/sstug-2026.ll</span><span>sst user group · 2026-09-22</span></div>
       <div style="padding: 22px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; align-items: center">
         <div>
@@ -133,7 +133,7 @@
 }</pre>
           <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 24px"><a href="talks/sstug-2026.html">[view slides →]</a><a href="talks/sstug-2026/slides.pdf">[pdf, 1.9 MB]</a></p>
         </div>
-        <figure style="margin: 0">
+        <figure style="margin: 0; border-radius: 4px" data-src="cdfg">
           <div class="scroll">
             <svg viewBox="0 0 620 336" style="width: 100%; min-width: 520px; height: auto; display: block" role="img" aria-label="Loop-body data-flow graph: loads of a and b feed an add that produces c; c is stored, and also multiplied by 2 to produce d, which is stored.">
               <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16181d"/></marker></defs>
@@ -169,11 +169,33 @@
   </section>
 
   <section aria-label="Experience">
-    <h2>; experience, as named metadata</h2>
-    <div class="meta">
-      <div><span class="lb">!0</span> = !{<span class="st">!"sandia national laboratories"</span>, <span class="st">!"compiler research intern"</span>, <span class="st">!"may 2026 – present"</span>}</div>
-      <div><span class="lb">!1</span> = !{<span class="st">!"the data mine × rtx"</span>, <span class="st">!"undergraduate researcher, rf simulation"</span>, <span class="st">!"aug 2025 – may 2026"</span>}</div>
-      <div><span class="lb">!2</span> = !{<span class="st">!"degreecat"</span>, <span class="st">!"data engineer intern"</span>, <span class="st">!"sep 2024 – jan 2025"</span>}</div>
+    <h2>; opt -print-after-all johnny.ll</h2>
+    <div class="passes">
+      <div class="pass" data-src="purdue">
+        <div class="pass-h">*** IR Dump After PurduePass *** <span class="c">; 2024-07</span></div>
+        <div class="add">+ <span class="fn">@school</span> = <span class="st">"purdue university, b.s. computer science"</span></div>
+        <div class="add">+ <span class="fn">@track</span>  = <span class="st">"systems programming"</span></div>
+      </div>
+      <div class="pass">
+        <div class="pass-h">*** IR Dump After DegreeCatPass *** <span class="c">; 2024-09 → 2025-01 · data engineer intern</span></div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@etl_pipelines</span>(<span class="ty">ptr</span> <span class="fn">@python</span>)</div>
+      </div>
+      <div class="pass">
+        <div class="pass-h">*** IR Dump After DataMinePass *** <span class="c">; 2025-08 → 2026-05 · undergrad researcher, the data mine × rtx</span></div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@simulate_rf</span>(<span class="ty">ptr</span> <span class="fn">@torchsig</span>)</div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@validate</span>(<span class="ty">ptr</span> <span class="fn">@yolo_cnn</span>, <span class="ty">ptr</span> <span class="fn">@plutosdr</span>)</div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@present</span>(<span class="ty">ptr</span> <span class="fn">@corporate_partners_symposium_2026</span>)</div>
+      </div>
+      <div class="pass" data-src="sandia">
+        <div class="pass-h">*** IR Dump After SandiaPass *** <span class="c">; 2026-05 → now · compiler research intern</span></div>
+        <div class="del">- <span class="c">; interested in compilers</span></div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@emit_cdfg</span>(<span class="ty">ptr</span> <span class="fn">@llyr</span>)  <span class="c">; sole developer of the llvm pass pipeline</span></div>
+        <div class="add">+ <span class="kw">call</span> <span class="ty">void</span> <span class="fn">@present</span>(<span class="ty">ptr</span> <span class="fn">@sstug_2026</span>)</div>
+      </div>
+      <div class="pass pending" data-src="grad">
+        <div class="pass-h">*** IR Dump After GraduatePass *** <span class="c">; scheduled 2027-05</span></div>
+        <div class="c">  ; pass has not run yet</div>
+      </div>
     </div>
   </section>
 
@@ -189,6 +211,36 @@
 </main>
 
 <script>
+{
+  // godbolt-style tracing: hover a line in about.ll to light up where it ended up;
+  // click / enter jumps to it
+  const sel = (k) => document.querySelectorAll('[data-src="' + k + '"]');
+  let pinned = null, pinT = 0;
+  const still = (k) => pinned === k || [...sel(k)].some((e) => e.matches(':hover, :focus-visible'));
+  const lit = (k, on) => sel(k).forEach((el) => el.classList.toggle('hl', on));
+  const off = (k) => { if (!still(k)) lit(k, false); };
+  document.querySelectorAll('[data-src]').forEach((el) => {
+    const k = el.dataset.src;
+    el.addEventListener('mouseenter', () => { if (!pinned || pinned === k) lit(k, true); });
+    el.addEventListener('mouseleave', () => off(k));
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) lit(k, true); });
+    el.addEventListener('blur', () => setTimeout(() => off(k)));
+    if (!el.closest('.ir')) return;
+    const jump = () => {
+      const to = [...sel(k)].find((t) => !t.closest('.ir'));
+      if (!to) return;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      to.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      if (pinned && pinned !== k) { const p = pinned; pinned = null; off(p); }
+      pinned = k; lit(k, true);
+      clearTimeout(pinT);
+      pinT = setTimeout(() => { pinned = null; off(k); }, 1800);
+    };
+    el.addEventListener('click', jump);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') jump(); });
+  });
+  if (matchMedia('(hover: none)').matches) document.querySelector('.trace-hint').textContent = 'tap a line to trace it';
+}
 {
   // vim-style scrolling: j/k, ctrl+d/u, gg/G
   let last = '', lastT = 0;

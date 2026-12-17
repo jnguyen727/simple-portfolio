@@ -71,6 +71,29 @@ p { margin: 0; }
 .scroll { overflow-x: auto; }
 footer.end { color: var(--muted); font-size: 13px; }
 
+/* godbolt-style trace tints: each source line and the thing it "compiled" to share a colour */
+[data-src="purdue"] { --hl: rgba(255, 176, 32, 0.24); }
+[data-src="shell"]  { --hl: rgba(255, 112, 67, 0.20); }
+[data-src="fun"]    { --hl: rgba(236, 72, 153, 0.16); }
+[data-src="sandia"] { --hl: rgba(14, 165, 233, 0.20); }
+[data-src="talk"]   { --hl: rgba(139, 92, 246, 0.16); }
+[data-src="cdfg"]   { --hl: rgba(16, 185, 129, 0.20); }
+[data-src="grad"]   { --hl: rgba(132, 204, 22, 0.24); }
+.ir > div[data-src] { cursor: pointer; border-radius: 3px; }
+.ir > div[data-src]:focus-visible { outline: 2px solid var(--kw); outline-offset: 0; }
+[data-src] { transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+.hl { background-color: var(--hl) !important; }
+.bb.hl, .panel.hl, figure.hl, .pass.hl { box-shadow: 0 0 0 4px var(--hl); }
+
+/* opt -print-after-all */
+.passes { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.pass { padding: 10px 14px; border-left: 3px solid var(--ink); background: var(--panel); border-radius: 0 4px 4px 0; }
+.pass-h { font-weight: 600; margin-bottom: 4px; font-variant-ligatures: none; }
+.pass .add, .pass .del { white-space: pre-wrap; padding: 0 6px; border-radius: 2px; }
+.pass .add { background: rgba(26, 127, 55, 0.07); }
+.pass .del { background: rgba(180, 35, 24, 0.07); color: #b42318; }
+.pass.pending { border-left-style: dashed; border-left-color: var(--muted); background: transparent; }
+
 @media (max-width: 600px) {
   .topbar { padding: 12px 16px; }
   main { padding: 32px 16px 48px; gap: 36px; }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · undefined reference · johnny.ll</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fbfbfa">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/ir.css">
+  <style>
+    .term { margin: 0; padding: 18px 20px; background: #16181d; color: #e6e8eb; border-radius: 6px;
+            font: inherit; font-size: 14.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .term .p { color: #8ab4ff; }
+    .term .err { color: #ff8a8a; font-weight: 600; }
+    .term .sym { color: #ff9ecf; }
+    .term .dim { color: #a7aeb5; }
+    .syms { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 28px; font-size: 15px; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="file"><strong><a href="/">johnny.ll</a></strong><span>ld: link failed</span></div>
+  <nav>
+    <a href="/posts.html">posts/</a>
+    <a href="/talks/sstug-2026.html">talks/</a>
+    <a href="/resume.html">resume(1)</a>
+    <a href="https://github.com/jnguyen727" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
+
+<main>
+  <div>
+    <p class="c" style="margin-bottom: 10px; font-size: 14px">; error 404</p>
+    <h1><span class="kw">undefined</span> <span class="ty">reference</span></h1>
+  </div>
+
+<pre class="term" aria-label="Linker error: this page does not exist"><span class="p">$</span> clang -O2 johnny.o -o jnguyen.app
+/usr/bin/ld: johnny.o: in function `main':
+johnny.c:(.text+0x404): <span class="err">undefined reference to</span> `<span class="sym" id="sym">@this_page</span>'
+<span class="err">clang: error:</span> linker command failed with exit code 1 <span class="dim">(use -v to see invocation)</span></pre>
+
+  <section>
+    <h2>; did you mean one of these symbols?</h2>
+    <div class="syms">
+      <a href="/">@johnny_nguyen</a><span class="c">; home</span>
+      <a href="/talks/sstug-2026.html">@sstug_2026</a><span class="c">; talk slides</span>
+      <a href="/posts.html">@posts</a><span class="c">; writing</span>
+      <a href="/resume.html">@resume</a><span class="c">; man johnny</span>
+    </div>
+  </section>
+
+  <footer class="end">; end of module · © 2026 johnny nguyen</footer>
+</main>
+
+<script>
+{
+  let path = location.pathname || '/';
+  try { path = decodeURIComponent(path); } catch (e) {}
+  path = path.replace(/^\/+/, '') || 'this_page';
+  document.getElementById('sym').textContent = '@' + path.slice(0, 80);
+}
+</script>
+</body>
+</html>
