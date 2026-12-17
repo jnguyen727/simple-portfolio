@@ -88,7 +88,12 @@
             <div class="c">; interactive projection system</div>
             <div class="c">; fall 2026 · cs 489 · raspberry pi</div>
             <div class="c">; camera → hand detection → cursor</div>
-            <div><a href="https://www.youtube.com/watch?v=wg0pgJiH3wk" target="_blank" rel="noopener noreferrer">[demo]</a></div>
+            <video class="clip" width="640" height="360" muted loop playsinline preload="none"
+                   poster="assets/clips/projection-loop-poster.webp"
+                   aria-label="Clip: picking Snake from the projected menu, then steering the snake by pointing at the wall">
+              <source src="assets/clips/projection-loop.mp4" type="video/mp4">
+            </video>
+            <div><a href="https://www.youtube.com/watch?v=wg0pgJiH3wk" target="_blank" rel="noopener noreferrer">[full demo]</a></div>
           </div>
         </div>
         <div>
@@ -106,7 +111,12 @@
         <div><span class="lb">%bad_apple:</span> <span class="c">; preds = %projection, %shell</span></div>
         <div class="c">; bad apple!! rendered as rf spectrograms</div>
         <div class="c">; python · numpy · scipy · stft</div>
-        <div><a href="https://www.youtube.com/watch?v=PvIkpahSdOw" target="_blank" rel="noopener noreferrer">[video]</a></div>
+        <video class="clip" width="600" height="360" muted loop playsinline preload="none"
+               poster="assets/clips/bad-apple-loop-poster.webp"
+               aria-label="Clip: Bad Apple!! silhouettes drawn as a spectrogram, frequency against time">
+          <source src="assets/clips/bad-apple-loop.mp4" type="video/mp4">
+        </video>
+        <div><a href="https://www.youtube.com/watch?v=PvIkpahSdOw" target="_blank" rel="noopener noreferrer">[full video]</a></div>
       </div>
       <div class="edge" aria-hidden="true"><svg width="12" height="30" viewBox="0 0 12 30"><line x1="6" y1="0" x2="6" y2="27" stroke="currentColor" stroke-width="1.5"/><path d="M1 22 L6 29 L11 22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
       <div class="bb exit">
@@ -240,6 +250,21 @@
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter') jump(); });
   });
   if (matchMedia('(hover: none)').matches) document.querySelector('.trace-hint').textContent = 'tap a line to trace it';
+}
+{
+  // demo clips: play only while on screen; never autoplay for reduced-motion users
+  const clips = document.querySelectorAll('video.clip');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const setup = () => clips.forEach((v) => { v.controls = calm.matches; if (calm.matches) v.pause(); });
+  setup();
+  calm.addEventListener('change', setup);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting && !calm.matches) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else if (!isIntersecting) v.pause();
+    });
+  }, { threshold: 0.25 });
+  clips.forEach((v) => io.observe(v));
 }
 {
   // vim-style scrolling: j/k, ctrl+d/u, gg/G

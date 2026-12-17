@@ -71,6 +71,9 @@ p { margin: 0; }
 .scroll { overflow-x: auto; }
 footer.end { color: var(--muted); font-size: 13px; }
 
+/* demo clips inside cfg blocks */
+.clip { display: block; width: 100%; height: auto; margin: 8px 0 6px; border: 1px solid var(--line); border-radius: 3px; background: #e9ebe7; }
+
 /* godbolt-style trace tints: each source line and the thing it "compiled" to share a colour */
 [data-src="purdue"] { --hl: rgba(255, 176, 32, 0.24); }
 [data-src="shell"]  { --hl: rgba(255, 112, 67, 0.20); }
